@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A playable open-source canvas that anyone can rewrite with a coding agent.">
+<title>Rewrite Playground</title>
+<style>
+:root{color-scheme:dark;--bg:#101717;--fg:#f7f2de;--muted:#a6b8ae;--line:#334741;--acid:#e9fb82}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{width:min(1050px,calc(100% - 36px));margin:auto;padding:32px 0 45px}header{display:flex;justify-content:space-between;gap:16px;align-items:center}a{color:var(--acid)}.wordmark,.tag,.eyebrow{font:700 .73rem/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.wordmark{display:flex;align-items:center;gap:.65em}.wordmark:before{content:"";width:.85em;aspect-ratio:1;background:var(--acid);transform:rotate(45deg)}h1{font-size:clamp(2.5rem,8vw,6rem);letter-spacing:-.08em;margin:.25em 0 .12em;line-height:.95;max-width:9em}p{color:var(--muted);margin:.45em 0}.intro{max-width:39em;margin:1em 0 1.7em}.frame{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:#0a1010}.screen{position:relative}canvas{width:100%;height:clamp(245px,49vh,500px);display:block;touch-action:none;cursor:crosshair}.tag{position:absolute;top:14px;left:14px;padding:.4em .6em;background:#101717;color:var(--acid);pointer-events:none;border-radius:4px}.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px;background:#141e1b;border-top:1px solid var(--line);align-items:center}.group{display:flex;gap:6px;flex-wrap:wrap}button,.cta{color:var(--fg);background:transparent;border:1px solid var(--line);padding:8px 12px;border-radius:8px;font:inherit;font-size:.92rem;text-decoration:none;min-height:40px;cursor:pointer}button[aria-pressed="true"],.cta{background:var(--acid);color:#111916;border-color:var(--acid);font-weight:650}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--acid);outline-offset:2px}canvas:focus-visible{outline-offset:-4px}.foot{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}.foot p{font-size:.92rem;margin:0}.eyebrow{color:var(--acid)}.links{margin-top:28px;display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body><main>
+<header><div class="wordmark">Rewrite Playground</div><a href="https://github.com/yuchengpersonal/rewrite-playground/blob/main/README.zh-CN.md">中文</a></header>
+<h1>Nothing here is final.</h1>
+<p class="intro">Play a version. Then bring your agent and rewrite the visuals, the rules, or the whole thing. You never have to claim an issue.</p>
+<section class="frame" aria-label="Playable stage">
+<div class="screen"><canvas tabindex="0" aria-label="Interactive visual playground" aria-describedby="hint"></canvas><span class="tag" id="label">00 / Original</span></div>
+<div class="toolbar">
+<div class="group" role="group" aria-label="Versions"><button data-mode="ink" aria-pressed="true">Gravity Ink</button><button data-mode="echo" aria-pressed="false">Echo Chamber</button></div>
+<div class="group"><button id="pause">Pause</button><button id="reset">Reset</button></div>
+</div></section>
+<div class="foot"><p id="hint" aria-live="polite"></p><a class="cta" href="https://github.com/yuchengpersonal/rewrite-playground/fork">Fork and rewrite ↗</a></div>
+<div class="links"><a id="version" href="?v=ink">Link to this version</a><a href="https://github.com/yuchengpersonal/rewrite-playground">Source &amp; contributions</a><a href="https://github.com/yuchengpersonal/rewrite-playground/issues/new?template=remix.md">Share a remix</a></div>
+</main><script>
+"use strict";
+const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
+const hint = document.querySelector("#hint"), label = document.querySelector("#label"), pause = document.querySelector("#pause"), version = document.querySelector("#version");
+const modes = {ink:["00 / Original", "Drag to bend the stream. Keyboard: focus the canvas, move with arrows, then press Space."],echo:["01 / Remix of Gravity Ink", "Tap to send an echo. Keyboard: focus the canvas, move with arrows, then press Space."]};
+let mode = "ink", width = 0, height = 0, frame = 0, prev = 0, active = false, particles = [], echoes = [], holding = false;
+let x=0,y=0;
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+let playing=!motion.matches;
+function resize(){
+  const r=canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  width=r.width; height=r.height; canvas.width=Math.round(width*d); canvas.height=Math.round(height*d); ctx.setTransform(d,0,0,d,0,0);
+  reset();
+}
+function reset(){
+  x=width/2;y=height/2; active=false;holding=false;echoes=[];
+  particles=Array.from({length:110},(_,i)=>{
+    const a=i*2.39996,r=Math.sqrt(i/110)*Math.min(width,height)*.36;
+    return {x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,vx:0,vy:0,i};
+  });
+  draw();
+}
+function draw(){
+  ctx.fillStyle=mode==="ink"?"#0a1010":"#14112a";ctx.fillRect(0,0,width,height);
+  ctx.fillStyle=mode==="ink"?"#2b4339":"#403862";
+  for(let i=18;i<width;i+=24)for(let j=18;j<height;j+=24)ctx.fillRect(i,j,1,1);
+  if(mode==="ink"){
+    for(const p of particles){
+      ctx.fillStyle=p.i%7===0?"#fff5bf":p.i%3===0?"#6bd2a7":"#d7ec72";
+      ctx.beginPath();ctx.arc(p.x,p.y,p.i%7===0?3.4:1.8,0,Math.PI*2);ctx.fill();
+    }
+  } else {
+    for(const e of echoes){
+      ctx.strokeStyle="rgba(219,161,255,"+Math.max(0,e.a)+")";
+      for(let k=0;k<3;k++){
+        const r=e.r-k*10;if(r<1)continue;
+        ctx.lineWidth=k===0?2:1;ctx.beginPath();ctx.ellipse(e.x,e.y,r,r*.72,0,0,Math.PI*2);ctx.stroke();
+      }
+    }
+  }
+  if(active){ctx.strokeStyle="#f7f2de";ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.stroke();}
+}
+function tick(t){
+  const dt=prev?Math.min((t-prev)/16.67,2):1;prev=t;
+  if(mode==="ink"){
+    for(const p of particles){
+      const dx=x-p.x,dy=y-p.y,n=Math.max(24,Math.hypot(dx,dy)),strength=holding?.53:.22;
+      p.vx=(p.vx+(dx*.35-dy)*strength/n*dt)*Math.pow(.982,dt);
+      p.vy=(p.vy+(dy*.35+dx)*strength/n*dt)*Math.pow(.982,dt);
+      p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.x<0||p.x>width){p.x=Math.max(0,Math.min(width,p.x));p.vx*=-.8;}
+      if(p.y<0||p.y>height){p.y=Math.max(0,Math.min(height,p.y));p.vy*=-.8;}
+    }
+  } else {
+    for(const e of echoes){e.r+=2.5*dt;e.a-=.012*dt;}
+    echoes=echoes.filter(e=>e.a>0);
+  }
+  draw();frame=requestAnimationFrame(tick);
+}
+function schedule(){
+  cancelAnimationFrame(frame);prev=0;
+  pause.textContent=playing?"Pause":"Play";
+  if(playing)frame=requestAnimationFrame(tick);else draw();
+}
+function choose(value,replace){
+  mode=value==="echo"?"echo":"ink";
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  [label.textContent,hint.textContent]=modes[mode];
+  version.href="?v="+mode;
+  if(replace && location.protocol!=="file:") history.replaceState(null,"","?v="+mode);
+  reset();if(mode==="echo"){echoes.push({x,y,r:playing?18:78,a:.8});draw();}
+}
+function trigger(){
+  if(mode==="echo"){
+    echoes.push({x,y,r:playing?12:74,a:1});if(echoes.length>30)echoes.shift();
+  }else if(!playing){
+    particles.forEach(p=>{p.x+=(x-p.x)*.18;p.y+=(y-p.y)*.18;});
+  }
+  draw();
+}
+function point(e){const r=canvas.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;active=true;}
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);point(e);holding=true;trigger();});
+canvas.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||holding){point(e);if(!playing)draw();}});
+for(const name of ["pointerup","pointercancel","lostpointercapture"]){canvas.addEventListener(name,()=>{holding=false;});}
+canvas.addEventListener("keydown",e=>{
+  const moves={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-18],ArrowDown:[0,18]};
+  if(e.key in moves){e.preventDefault();active=true;x=Math.max(0,Math.min(width,x+moves[e.key][0]));y=Math.max(0,Math.min(height,y+moves[e.key][1]));draw();}
+  else if(e.key===" "||e.key==="Enter"){e.preventDefault();active=true;trigger();}
+});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>choose(b.dataset.mode,true));
+pause.onclick=()=>{playing=!playing;schedule();};document.querySelector("#reset").onclick=reset;
+motion.addEventListener("change",e=>{if(e.matches){playing=false;schedule();}});
+new ResizeObserver(resize).observe(canvas);resize();choose(new URLSearchParams(location.search).get("v"),false);schedule();
+</script></body></html>

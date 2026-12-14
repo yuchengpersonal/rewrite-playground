@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-tone="ink">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Three ways to play one gesture. Bring a coding agent and rewrite the next version."><title>Rewrite Playground · The First Relay</title>
+<style>
+:root{color-scheme:dark;--paper:#121916;--ink:#f6f3df;--dim:#a9b9a8;--edge:#3d5146;--accent:#e1ef83;--swatch:#17231d}html[data-tone=score]{--accent:#e1bdff;--swatch:#21173d}html[data-tone=poem]{--accent:#f7d293;--swatch:#40321e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1130px;margin:auto;padding:clamp(15px,4vw,48px)}a{color:var(--accent)}header,.heading,.bar,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}.mono,.eyebrow{font:700 .72rem/1.35 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}.mono{display:flex;align-items:center;gap:10px}.mono:before{content:"✣";font-size:1.2rem;color:var(--accent)}.eyebrow{color:var(--accent);margin:2em 0 .75em}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.94;letter-spacing:-.076em;margin:0;max-width:12ch}html[data-lang=zh] h1{letter-spacing:-.045em;line-height:1.05}p{color:var(--dim);margin:.35em 0 0}.intro{max-width:50ch;margin:1.05em 0 1.4em}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}.stage{min-width:0;border:1px solid var(--edge);border-radius:15px;overflow:hidden;background:var(--swatch)}.bar{padding:12px 15px;border-top:1px solid var(--edge);justify-content:space-between;background:var(--paper)}.heading{justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--edge)}.heading strong{font-size:1.05rem}.heading span{font-size:.82rem;color:var(--dim)}iframe{display:block;width:100%;height:450px;border:0}.rail{display:grid;gap:8px}.card{appearance:none;display:block;width:100%;min-height:75px;text-align:left;background:none;color:var(--ink);border:1px solid var(--edge);padding:10px 12px;border-radius:9px;cursor:pointer;font:inherit}.card strong,.card small{display:block}.card small{font-size:.78rem;color:var(--dim)}.card[aria-pressed=true]{border-color:var(--accent);background:var(--swatch)}.card .n{color:var(--accent);font:700 .7rem monospace;margin-right:8px}.connection{font:.73rem ui-monospace,monospace;color:var(--dim);padding-left:15px}.join{margin-top:24px;border-top:1px solid var(--edge);padding-top:20px}.join h2{margin:0;letter-spacing:-.025em;font-size:1.3rem}.join .actions{margin-top:12px}.cta,.plain{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:7px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:650 .9rem system-ui,sans-serif;cursor:pointer;text-decoration:none}.cta{color:#171915;background:var(--accent);border-color:var(--accent)}a:focus-visible,button:focus-visible,iframe:focus-visible,textarea:focus-visible{outline:2px dashed var(--accent);outline-offset:2px}.status{font-size:.84rem;color:var(--accent);min-height:1.4em}details{margin-top:9px}summary{cursor:pointer;color:var(--dim)}textarea{width:100%;min-height:165px;margin-top:8px;color:var(--ink);background:#101411;border:1px solid var(--edge);border-radius:7px;padding:10px;font:13px/1.45 ui-monospace,monospace;resize:vertical}.footer{font-size:.82rem;margin-top:24px;color:var(--dim)}[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.rail{grid-template-columns:repeat(3,minmax(0,1fr));grid-row:1}.card{padding:8px;min-height:61px;font-size:.82rem}.card small,.connection{display:none}.eyebrow{margin-top:1.45em}iframe{height:420px}.bar{justify-content:flex-start}.heading{gap:5px}.cta,.plain{min-height:44px}}
+@media(max-width:370px){.card .n{display:block}.heading span{font-size:.75rem}}
+</style></head>
+<body><main>
+<header><span class="mono">Rewrite Playground</span><div class="actions"><a id="repo" href="https://github.com/yuchengpersonal/rewrite-playground">GitHub ↗</a><button id="lang" type="button" class="plain">中文</button></div></header>
+<p class="eyebrow" data-i="eyebrow">OPEN RELAY / 01</p><h1 data-i="title">Same gesture.<br>Different world.</h1>
+<p class="intro" data-i="intro">Drag to bend ink, draw a melody, or erase a poem. Then take any version and change whatever you want.</p>
+<div class="layout">
+<section class="stage" aria-label="Playable work">
+<div class="heading"><strong id="workTitle"></strong><span id="lineage"></span></div>
+<iframe id="work" title="Gravity Ink" sandbox="allow-scripts" allow="autoplay" src="works/ink.html"></iframe>
+<div class="bar"><a id="full" href="works/ink.html" target="_blank" rel="noopener" data-i="full">Open standalone ↗</a><a id="source" data-i="source">View exact source ↗</a><a id="permalink" href="?v=ink" data-i="link">Link to this version</a></div>
+</section>
+<nav class="rail" aria-label="Relay versions">
+<button class="card" data-id="ink" aria-pressed="true"><strong><span class="n">01</span><span data-i="inkName">Gravity Ink</span></strong><small data-i="inkDesc">A gesture bends a particle current.</small></button>
+<div class="connection" aria-hidden="true">↓</div>
+<button class="card" data-id="score" aria-pressed="false"><strong><span class="n">02</span><span data-i="scoreName">Gesture Score</span></strong><small data-i="scoreDesc">The gesture becomes a melody.</small></button>
+<div class="connection" aria-hidden="true">↓</div>
+<button class="card" data-id="poem" aria-pressed="false"><strong><span class="n">03</span><span data-i="poemName">Erase a Poem</span></strong><small data-i="poemDesc">Instead of adding notes, take words away.</small></button>
+<button type="button" id="next" class="plain" hidden>Next version ↓</button>
+</nav>
+</div>
+<section class="join" id="join"><h2 data-i="join">Your turn. Rewrite this one.</h2><p data-i="open">No task to claim. Change the visuals, rules, sound, or even this gallery. A remix does not need to be merged.</p>
+<div class="actions"><button type="button" class="cta" id="copy" data-i="copy">Copy Agent handoff</button><a class="plain" href="https://github.com/yuchengpersonal/rewrite-playground/fork" data-i="fork">Fork ↗</a><a class="plain" href="https://github.com/yuchengpersonal/rewrite-playground/issues/new?template=remix.md" data-i="share">Share a remix ↗</a></div><p class="status" id="status" role="status"></p>
+<details id="details"><summary data-i="show">View the Agent handoff</summary><textarea id="prompt" readonly spellcheck="false" aria-label="Agent handoff text"></textarea></details>
+</section>
+<p class="footer"><a href="https://github.com/yuchengpersonal/rewrite-playground/blob/main/CONTRIBUTING.md" data-i="guide">Contributing ↗</a> · <a href="legacy.html?v=echo" data-i="archive">Archive: Echo Chamber ↗</a></p>
+<noscript><p>Play directly: <a href="works/ink.html">Gravity Ink</a> · <a href="works/score.html">Gesture Score</a> · <a href="works/poem.html">Erase a Poem</a></p></noscript>
+</main>
+<script>
+const base="https://github.com/yuchengpersonal/rewrite-playground";
+const versions={
+ ink:{rev:"9b52d4b75935951c88e23cbda6c61f95aad7cce4",parent:null},
+ score:{rev:"868b67bcfd5734e02832d5a5b82f3ccdb487c1d5",parent:"ink"},
+ poem:{rev:"16aa9c0a0aaa16cad7c3c76d2c7df9e0086c807f",parent:"score"}
+};
+const words={
+ en:{eyebrow:"OPEN RELAY / 01",title:"Same gesture.\nDifferent world.",intro:"Drag to bend ink, draw a melody, or erase a poem. Then take any version and change whatever you want.",inkName:"Gravity Ink",scoreName:"Gesture Score",poemName:"Erase a Poem",inkDesc:"A gesture bends a particle current.",scoreDesc:"The gesture becomes a melody.",poemDesc:"Instead of adding notes, take words away.",full:"Open standalone ↗",source:"View exact source ↗",link:"Link to this version",join:"Your turn. Rewrite this one.",open:"No task to claim. Change the visuals, rules, sound, or even this gallery. A remix does not need to be merged.",copy:"Copy Agent handoff",fork:"Fork ↗",share:"Share a remix ↗",show:"View the Agent handoff",guide:"Contributing ↗",archive:"Archive: Echo Chamber ↗",first:"01 / Starting work",from:"Remix of ",copied:"Copied. Paste it into your coding agent.",failed:"Text selected. Copy it manually.",next:"Next version ↓"},
+ zh:{eyebrow:"开放接力 / 01",title:"同一个动作，\n不同的世界。",intro:"拖出一阵粒子、画一段旋律，或擦出一首新的诗。喜欢哪一版，就从哪一版往下改。",inkName:"重力墨迹",scoreName:"手势乐谱",poemName:"擦出一首诗",inkDesc:"拖动手指，改变粒子的流向。",scoreDesc:"让刚才的动作变成一段旋律。",poemDesc:"这次不加音符，改成擦掉文字。",full:"单独打开 ↗",source:"查看这一版源码 ↗",link:"此版本的链接",join:"下一棒，轮到你改。",open:"不用认领 Issue。画面、规则、声音，甚至这个展示页都能重写。改版不必合并到主仓库。",copy:"复制 Agent 接力指令",fork:"Fork 仓库 ↗",share:"分享改版 ↗",show:"查看接力指令",guide:"贡献指南 ↗",archive:"存档：回声室 ↗",first:"01 / 起始作品",from:"接力自：",copied:"已复制，可以粘贴给你的 Agent。",failed:"已选中指令，请手动复制。",next:"试下一版 ↓"}};
+const q=s=>document.querySelector(s), url=new URL(location.href);
+let lang=url.searchParams.get("lang")==="zh"||(!url.searchParams.has("lang")&&navigator.language.toLowerCase().startsWith("zh"))?"zh":"en";
+const known=id=>Object.hasOwn(versions,id);
+if(url.searchParams.get("v")==="echo")location.replace("legacy.html?v=echo");
+let selected=known(url.searchParams.get("v"))?url.searchParams.get("v"):"ink";
+let shown="";
+function link(id){return "?v="+id+"&lang="+lang}
+function handoff(){
+ const entry=versions[selected],path="works/"+selected+".html",source=base+"/blob/"+entry.rev+"/"+path;
+ const clone="git clone "+base+".git && cd rewrite-playground && git switch -c my-remix "+entry.rev;
+ return lang==="zh"?
+ ["从 Rewrite Playground 的 "+words[lang][selected+"Name"]+" 接力。","仓库："+base,"精确起点："+entry.rev,"作品源码："+source,"本地开始："+clone,"浏览器打开 "+path+" 试玩，无需安装依赖。","先问我想把它变成什么，再动手；画面、规则、交互和技术栈都能改。完成后打开你的改版，实测核心互动，告诉我怎么试玩。未经我同意不要推送、开 PR 或提交 Issue。"].join("\n"):
+ ["Remix "+words[lang][selected+"Name"]+" from Rewrite Playground.","Repository: "+base,"Exact starting revision: "+entry.rev,"Source: "+source,"Start locally: "+clone,"Open "+path+" directly in a browser; no dependencies are needed.","Ask me what I want to turn it into first. All visuals, mechanics, interactions and the stack are fair game. Test the playable change and tell me how to try it. Do not push, open a PR, or post an issue without my approval."].join("\n");
+}
+function render(changeURL){
+ const t=words[lang],v=versions[selected], path="works/"+selected+".html";
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.documentElement.dataset.lang=lang;document.documentElement.dataset.tone=selected;
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
+ q("h1").replaceChildren(t.title.split("\n")[0],document.createElement("br"),t.title.split("\n")[1]);
+ q("#lang").textContent=lang==="zh"?"English":"中文";
+ document.querySelectorAll("[data-id]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.id===selected)));
+ q("#workTitle").textContent=t[selected+"Name"];q("#lineage").textContent=v.parent?t.from+t[v.parent+"Name"]:t.first;
+ q("#work").title=t[selected+"Name"];if(shown!==selected&&q("#work").getAttribute("src")!==path)q("#work").src=path;shown=selected;
+ q("#full").href=path;q("#source").href=base+"/blob/"+v.rev+"/"+path;
+ q("#permalink").href=link(selected);q("#prompt").value=handoff();q("#status").textContent="";
+ q("#next").hidden=selected==="poem";q("#next").textContent=t.next;
+ if(changeURL&&location.protocol!=="file:")history.replaceState(null,"",link(selected));
+}
+document.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{selected=el.dataset.id;render(true)});
+q("#next").onclick=()=>{selected=selected==="ink"?"score":"poem";render(true)};
+q("#lang").onclick=()=>{lang=lang==="zh"?"en":"zh";render(true)};
+q("#copy").onclick=async()=>{const content=handoff();try{await navigator.clipboard.writeText(content);q("#status").textContent=words[lang].copied;}catch{q("#details").open=true;q("#prompt").focus();q("#prompt").select();q("#status").textContent=words[lang].failed;}};
+render(false);
+</script></body></html>
